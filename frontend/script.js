@@ -145,6 +145,25 @@ productForm.addEventListener("submit", function(event) {
         quantity: Number(productQuantity.value)
     };
 
+    if (
+    !newProduct.name ||
+    !newProduct.code ||
+    !newProduct.category
+) {
+    alert("Preencha todos os campos obrigatórios.");
+    return;
+}
+
+// Validar quantidade
+if (
+    productQuantity.value.trim() === "" ||
+    !Number.isInteger(newProduct.quantity) ||
+    newProduct.quantity < 0
+) {
+    alert("Informe uma quantidade inteira e não negativa.");
+    return;
+}
+
     const duplicateCode = products.some(function(item) {
     return item.code.trim().toUpperCase() === newProduct.code
         && item.code !== currentEditingProductCode;
