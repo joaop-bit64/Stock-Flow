@@ -28,6 +28,13 @@ const productQuantity = document.getElementById('product-quantity');
 function renderProducts() {
     productsTableBody.innerHTML = "";
 
+    products.sort(function(a, b) {
+        return a.code.localeCompare(b.code, "pt-br", {
+            numeric: true
+        });
+
+    });
+
     products.forEach(function(product) {
 
         let status = '';
