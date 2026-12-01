@@ -71,6 +71,14 @@ function renderProducts() {
 
         deleteButton.addEventListener("click", function() {
 
+            const confirmation = confirm(
+               `Tem certeza que deseja excluir o produto "${product.name}"?`
+            );
+
+             if (!confirmation) {
+                 return;
+             }
+
             const productIndex = products.findIndex(function(item){
                 return item.code ===product.code;
             });
@@ -136,7 +144,7 @@ productForm.addEventListener("submit", function(event) {
         category: productCategory.value.trim(),
         quantity: Number(productQuantity.value)
     };
-    
+
     const duplicateCode = products.some(function(item) {
     return item.code.trim().toUpperCase() === newProduct.code
         && item.code !== currentEditingProductCode;
