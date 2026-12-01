@@ -131,11 +131,21 @@ productForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const newProduct = {
-        name: productName.value,
-        code: productCode.value,
-        category: productCategory.value,
+        name: productName.value.trim(),
+        code: productCode.value.trim().toUpperCase(),
+        category: productCategory.value.trim(),
         quantity: Number(productQuantity.value)
     };
+    
+    const duplicateCode = products.some(function(item) {
+    return item.code.trim().toUpperCase() === newProduct.code
+        && item.code !== currentEditingProductCode;
+});
+
+if (duplicateCode) {
+    alert("Este código já está cadastrado!");
+    return;
+}
 
     if (currentEditingProductCode !== null) {
 
@@ -151,6 +161,7 @@ productForm.addEventListener("submit", function(event) {
     products[productIndex] = newProduct;
 
 } else {
+
 
     products.push(newProduct);
 
