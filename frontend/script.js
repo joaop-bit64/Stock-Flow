@@ -8,9 +8,17 @@ function saveProducts() {
     localStorage.setItem("products", JSON.stringify(products));
 }
 
+const modalTitle = document.getElementById('modal-title');
+
+const submitProductButton = document.getElementById('submit-product-button');
+
+const addProductButton = document.getElementById('add-product-button');
+
 const productsTableBody = document.getElementById('products-table-body');
 
 const productForm = document.getElementById('product-form');
+
+let currentEditingProductCode = null;
 
 const productName = document.getElementById('product-name');
 const productCode = document.getElementById('product-code');
@@ -67,12 +75,51 @@ function renderProducts() {
 
             renderProducts();
         });
+
+        const editButton = row.querySelector(".edit-button");
+
+        editButton.addEventListener("click", function() {
+
+            const selectProduct = products.find(function(item) {
+                return item.code === product.code;
+            });
+
+            currentEditingProductCode = selectProduct.code;
+
+            modalTitle.textContent = "Editar Produto";
+
+            submitProductButton.textContent = "Salvar Alterações";
+
+            productName.value = selectProduct.name;
+            productCode.value = selectProduct.code;
+            productCategory.value = selectProduct.category;
+            productQuantity.value = selectProduct.quantity;
+            
+            const editModal = bootstrap.Modal.getOrCreateInstance(
+                document.getElementById('product-modal')
+            );
+
+            editModal.show();
+        });
         
         productsTableBody.appendChild(row)
 
     });
     
 }
+
+addProductButton.addEventListener("click", function() {
+
+    currentEditingProductCode = null;
+
+    productForm.reset();
+
+    modalTitle.textContent = "Novo Produto";
+
+    submitProductButton.textContent = "Cadastrar Produto";
+
+});
+
 productForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -83,13 +130,38 @@ productForm.addEventListener("submit", function(event) {
         quantity: Number(productQuantity.value)
     };
 
+    if (currentEditingProductCode !== null) {
+
+    const productIndex = products.findIndex(function(item) {
+        return item.code === currentEditingProductCode;
+    });
+
+    if (productIndex === -1) {
+        alert("Produto não encontrado.");
+        return;
+    }
+
+    products[productIndex] = newProduct;
+
+} else {
+
     products.push(newProduct);
 
-    saveProducts();
+}
 
-    renderProducts();
+  saveProducts();
 
-    productForm.reset();
+  renderProducts();
+
+  productForm.reset();
+
+  currentEditingProductCode = null;
+
+  const modal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById('product-modal')
+  );
+
+  modal.hide();
 
 });
 
